@@ -106,7 +106,7 @@ function startGame() {
     notifyPlayer(hasPickaxe ? "Pickaxe ready. Let's go!" : "MENU: craft your pick")
 }
 function afterCinematic() {
-    music.stopAllSounds()
+    silence()
     if (introReplay) {
         introReplay = false
         startGame()
@@ -177,11 +177,11 @@ function menuAction() {
         introReplay = true
         inputLocked = true
         lastCinematicCue = -1
-        music.stopAllSounds()
+        silence()
         initCinematic()
     } else if (menuRow == 9) {
         soundEnabled = !soundEnabled
-        if (!soundEnabled) music.stopAllSounds()
+        if (!soundEnabled) silence()
     } else if (menuRow == 11) {
         // The volume is written to settings only after the menu closes (tickGame checks volumeUnsaved), not
         // at every press.
@@ -204,7 +204,7 @@ controller.menu.onEvent(ControllerButtonEvent.Pressed, function () {
     if (now < menuQuietUntilMs) return
     if (!cinematicDone) {
         skipCinematic()
-        music.stopAllSounds()
+        silence()
         introReplay = false
         startGame()
         menuQuietUntilMs = now + SCREEN_QUIET_MS
@@ -230,7 +230,7 @@ controller.A.onEvent(ControllerButtonEvent.Pressed, function () {
         // Each press jumps one station ahead: flight, card, title, then the training or the title screen. After "Watch
         // intro" in the workbench the game starts right after the title.
         if (advanceCinematic()) {
-            music.stopAllSounds()
+            silence()
             if (cinematicDone) afterCinematic()
         }
     } else if (trainingActive && trainingReady) finishTraining(true)

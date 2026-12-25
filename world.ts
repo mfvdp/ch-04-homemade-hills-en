@@ -331,9 +331,10 @@ function decodeSave(data: Buffer): boolean {
     let x = data.getNumber(NumberFormat.UInt16LE, 6)
     let y = data.getNumber(NumberFormat.UInt16LE, 8)
     let z = data.getNumber(NumberFormat.UInt16LE, 10)
+    // A jump from the highest block takes you above the world for a moment. A world saved right then is fine too.
     if (x < RADIUS || z < RADIUS ||
         x >= SIZE * UNIT - RADIUS || z >= SIZE * UNIT - RADIUS ||
-        y < UNIT || y > HEIGHT * UNIT ||
+        y < UNIT || y > (HEIGHT + 2) * UNIT ||
         data.getNumber(NumberFormat.UInt16LE, 12) >= 62832 ||
         data.getNumber(NumberFormat.UInt16LE, 14) > 24000) return false
     for (let i = 0; i < bag.length; i++) {
